@@ -22,8 +22,8 @@ metadata:
 
 | Task | Read |
 | --- | --- |
-| Versions, upgrades, native APIs | [Runtime baseline](references/01-baseline-rails-8.md) |
-| Domain ownership, naming, architecture | [Structure](references/02-naming-and-structure.md), [optional 37signals profile](references/12-37signals-inspired-profile.md) |
+| Versions, upgrades, native APIs | [Runtime baseline](references/01-baseline-rails-8.md), [Rails API index](references/01a-rails-apis.md) |
+| Domain ownership, naming, architecture | [Structure](references/02-naming-and-structure.md) |
 | Models, invariants, migrations | [Data](references/03-models-and-data.md), [PostgreSQL](references/03a-active-record-postgresql.md) when applicable |
 | Request handling, routing, APIs | [Controllers](references/04-controllers-and-params.md), [routing](references/05-routes-rest-and-resources.md), [API](references/11-api-mode-and-serialization.md) |
 | JavaScript, Turbo, Stimulus, Native | [Hotwire](references/06-hotwire-turbo-stimulus.md) |

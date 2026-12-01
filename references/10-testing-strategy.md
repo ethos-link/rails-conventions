@@ -1,11 +1,21 @@
 # Testing
 
 - Use the app's framework, data setup and CI entry points. For greenfield Rails, start with the generated Minitest suite and fixtures. Follow [Rails testing](https://edgeguides.rubyonrails.org/testing.html) for APIs, runners and parallelism.
-- Test domain rules at their owner. Use request tests for routing, auth, response contracts and durable effects. Use job tests for enqueue arguments, execution and consequential retry behavior. Use browser tests for behavior that requires a browser.
-- Assert observable results and consequential absences. Prefer known values, persisted state, semantic landmarks and real side effects. Keep markup inventories and private call expectations out of request and system tests.
 - Stub external dependencies using the existing harness. Exercise the real operation and installed library at the boundary under test. Scrub provider cassettes and webhook captures. Keep tests independent of live provider traffic.
-- Reproduce a defect with the smallest meaningful check. Confirm failure on the original code and success with the fix when practical. Keep regression coverage for security fixes. Report production-only reproduction gaps and exercise the nearest real boundary.
 - Keep shared implementation coverage with the library. Host apps test configuration, authorization, tenant binding and critical integration with the installed release. Verify upstream coverage before removing a duplicate host test.
+
+## Test pyramid
+
+- Put most domain cases in fast model, job or plain Ruby tests. Cover branch combinations at their owner.
+- Use request tests for application flows outside the critical browser journeys. Cover routing, authorization, input errors, response contracts and durable effects without a browser. Cover isolated browser behavior at its own layer where the app has suitable tooling.
+- Reserve system tests for critical user journeys whose success depends on a real browser. Keep each journey focused on the browser-dependent outcome. Cover alternate paths and error cases at the request or domain layer whenever possible.
+- Keep request assertions sparse. Check the relevant status or redirect and the essential response or durable effect. Check denied requests for forbidden side effects. Keep system assertions to the visible outcome and any essential effect. Skip markup inventories, intermediate steps, and domain assertions already proved below.
+- Check assertion quality by asking whether it catches a broken contract and survives an equivalent implementation. Derive expected values from the requirement.
+
+## Regression tests
+
+- When a defect has a cheap executable reproduction, write or tighten the smallest behavior test first. Run it against the original code and confirm the intended failure. Apply the smallest fix and rerun the test and nearby existing checks.
+- Keep security regression coverage at the affected boundary. When a failing-before test is impractical, run the closest meaningful check and state what remains unverified.
 
 ## Browser verification
 
