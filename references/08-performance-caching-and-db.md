@@ -1,62 +1,8 @@
-# Performance Caching And DB
+# Performance and Caching
 
-## Query Performance
-
-- Eliminate N+1 queries with `includes`, `preload`, or explicit joins based on
-  the query shape.
-- Require a measured slow query before adding a performance index. Record the
-  query shape, representative timing, and plan; verify the result after indexing.
-  Unique indexes required for data integrity are exempt. A foreign key alone
-  does not justify an unmeasured performance index on its referencing columns.
-- Use relation composition over ad hoc SQL when possible.
-- Use explicit SQL only when measured performance or database features require
-  it.
-- Use SQL aggregation (`count`, `sum`, `minimum`, `maximum`) instead of loading
-  collections into Ruby.
-- Use `find_each` or `in_batches` for large collections.
-- Avoid unbounded lists in controllers, APIs, and views. Paginate or cap result
-  sets.
-- Check query plans for risky indexes, joins, reports, and high-volume paths.
-
-## Caching
-
-- Give each cached value one owner and one invalidation path.
-- Prefer Rails cache keys and `touch: true` association chains for fragment
-  invalidation.
-- Do not memoize Active Record relations across request, tenant, or user
-  boundaries.
-- Cache derived/read-model data only when its source of truth and invalidation
-  path are explicit.
-- Do not HTTP-cache pages that contain CSRF-protected forms.
-
-## Data Over Ruby
-
-Do in SQL what SQL does best: filtering, joining, grouping, ordering, and
-aggregating. Load records into Ruby when object behavior, callbacks, or view
-presentation requires objects.
-
-## Measurement
-
-- Prefer a measured fix over speculative indexing or caching.
-- For user-facing slow paths, capture before/after query counts, response time,
-  or job runtime.
-- Do not add caching to hide missing indexes, N+1 queries, or inefficient data
-  ownership.
-
-Before acting on a speedup, read the measurement path and confirm the intended
-work happens inside the measured interval. Verify correct outputs and count
-failures, retries, and non-success responses; skipped work and fast rejections
-are not performance improvements.
-
-Compare representative data, Ruby/Rails versions, runtime configuration, worker
-and connection limits, and equivalent warm/cold cache conditions. Observe
-competing machine load. Profile separately from reported timing when profiling
-affects the measurement, and identify the bottleneck the proposed change targets.
-
-For a decision between alternatives, repeat and interleave before/after runs
-when practical. Report units, sample count, variability, conditions, and the
-relevant end-to-end effect. A quick single-run estimate may be useful when labeled
-as such; do not turn it into a reliable ranking or a production-capacity claim.
-If noise obscures the difference, a side did not perform equivalent work, or the
-observation cannot explain the claimed gain, report the comparison as inconclusive.
-Stop when the measured goal is met; do not add speculative optimization layers.
+- Establish the budget and bottleneck. Use production telemetry or a representative workload. Measure the affected path and record request/job latency, SQL count and time, allocations, pool pressure or queue lag as relevant. [Deployment tuning](https://edgeguides.rubyonrails.org/tuning_performance_for_deployment.html) · [Instrumentation](https://edgeguides.rubyonrails.org/active_support_instrumentation.html)
+- Inspect real SQL and query plans with representative binds and cardinality. Check whether the fix preserves record counts, ordering, pagination, locks, and read/write consistency. Verify query count growth with realistic collection sizes.
+- Justify performance indexes with query plans and workload evidence, including known upcoming access patterns. Check index write cost and rollout locking. Add integrity constraints independently. [PostgreSQL](03a-active-record-postgresql.md)
+- Cache after identifying the bottleneck. Name the cached representation, its owner, visibility, invalidation triggers and TTL if used. Verify cold, warm and invalidated behavior. Include tenant, authorization and representation variants where they alter the result. [Rails caching](https://edgeguides.rubyonrails.org/caching_with_rails.html)
+- Keep session-specific HTML and CSRF tokens out of shared caches. For private caching or conditional GET, authorize before a possible 304 and verify form submission after session changes. Treat Turbo snapshots, HTTP caches and server fragments as separate layers.
+- Compare equivalent successful work with representative data, warmup, cache state and concurrency. Check output, failures, retries and skipped work. Repeat and interleave noisy comparisons. Report sample size, variability and end-to-end impact, or mark the result inconclusive.
