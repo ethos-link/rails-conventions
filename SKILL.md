@@ -18,6 +18,7 @@ metadata:
 - Check Ruby, Rails, gem and JavaScript versions, `config.load_defaults`, and the active adapters. Use installed source or matching release docs for API contracts. Use [Rails main guides](https://github.com/rails/rails/tree/main/guides) to audit this skill and track changes.
 - Reuse the existing owner or a native API when its contract fits. Add infrastructure only for a demonstrated gap. Preserve local naming, public contracts, and configured tools.
 - Run the Rails generator for migrations and the owning installer for generated config, schemas, and binstubs. Edit the output. Report a generator blocker rather than guessing its output.
+- Before adding or extending a system test, apply the [system test admission gate](references/10-testing-strategy.md#system-test-admission-gate). For the final diff, apply the [review gate](references/13-code-quality-gates.md) to changed system tests.
 - Verify the observable change at its real boundary. Re-read the complete task diff, including new files, against its base. Report checks run, gaps, and review findings with reachable paths and consequences.
 
 | Task | Read |
