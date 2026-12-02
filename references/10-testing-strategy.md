@@ -8,9 +8,29 @@
 
 - Put most domain cases in fast model, job or plain Ruby tests. Cover branch combinations at their owner.
 - Use request tests for application flows outside the critical browser journeys. Cover routing, authorization, input errors, response contracts and durable effects without a browser. Cover isolated browser behavior at its own layer where the app has suitable tooling.
-- Reserve system tests for critical user journeys whose success depends on a real browser. Keep each journey focused on the browser-dependent outcome. Cover alternate paths and error cases at the request or domain layer whenever possible.
+- Reserve system tests for browser-dependent regression risks that pass the admission gate below. Cover alternate paths and error cases at the request or domain layer whenever possible.
 - Keep request assertions sparse. Check the relevant status or redirect and the essential response or durable effect. Check denied requests for forbidden side effects. Keep system assertions to the visible outcome and any essential effect. Skip markup inventories, intermediate steps, and domain assertions already proved below.
 - Check assertion quality by asking whether it catches a broken contract and survives an equivalent implementation. Derive expected values from the requirement.
+
+## System test admission gate
+
+Before adding or extending a system test, identify the concrete regression it
+protects that would pass at a lower test layer but fail in a real browser.
+All three conditions must hold:
+
+- The behavior depends on an actual browser (for example, native focus,
+  JavaScript interaction, or computed layout).
+- A request, model, or other cheaper test cannot detect that regression.
+- The test covers a distinct, worthwhile regression risk not already covered.
+
+If any condition is missing, use the cheaper test layer. Routing,
+authorization, server-rendered content, ordinary links, pagination, and
+status labels do not justify a system test by themselves.
+
+Browser verification is a separate deliverable: inspecting rendered pages,
+capturing screenshots, or checking responsive layouts does not justify
+permanent system coverage. Use a disposable browser walkthrough or temporary
+verification script, and retain evidence outside the regression suite.
 
 ## Regression tests
 
