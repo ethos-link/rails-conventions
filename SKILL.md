@@ -3,7 +3,7 @@ name: rails-conventions
 description: Build, debug, and review Rails applications using version-matched framework APIs and local conventions. Use for Rails 8, Active Record, migrations, controllers, Hotwire, Active Job, APIs, security, testing, and performance.
 license: MIT
 metadata:
-  version: 1.2.1
+  version: 1.2.2
   ethos_link.company: Ethos Link
   ethos_link.company_url: https://www.ethos-link.com
   ethos_link.product: Reviato
@@ -30,6 +30,7 @@ metadata:
 | JavaScript, Turbo, Stimulus, Native | [Hotwire](references/06-hotwire-turbo-stimulus.md) |
 | Jobs and worker topology | [Jobs](references/07-background-jobs-overview.md), then the active adapter |
 | Queries, caching, capacity | [Performance](references/08-performance-caching-and-db.md) |
+| Ethos Link shared production storage, backup or cache migration | [Production storage](references/08a-production-storage.md) |
 | Auth, tenant boundaries, outbound requests | [Security](references/09-security-checklist.md) |
 | Tests, browser verification, captures | [Testing](references/10-testing-strategy.md) |
 | Code review and verification scope | [Review](references/13-code-quality-gates.md) |

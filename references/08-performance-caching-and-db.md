@@ -1,5 +1,7 @@
 # Performance and Caching
 
+For repositories using the Ethos Link shared infrastructure, apply the [production storage defaults](08a-production-storage.md) before changing database, cache or backup topology.
+
 - Establish the budget and bottleneck. Use production telemetry or a representative workload. Measure the affected path and record request/job latency, SQL count and time, allocations, pool pressure or queue lag as relevant. [Deployment tuning](https://edgeguides.rubyonrails.org/tuning_performance_for_deployment.html) · [Instrumentation](https://edgeguides.rubyonrails.org/active_support_instrumentation.html)
 - Inspect real SQL and query plans with representative binds and cardinality. Check whether the fix preserves record counts, ordering, pagination, locks, and read/write consistency. Verify query count growth with realistic collection sizes.
 - Justify performance indexes with query plans and workload evidence, including known upcoming access patterns. Check index write cost and rollout locking. Add integrity constraints independently. [PostgreSQL](03a-active-record-postgresql.md)
