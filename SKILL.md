@@ -3,7 +3,7 @@ name: rails-conventions
 description: Build, debug, and review Rails applications using version-matched framework APIs and local conventions. Use for Rails 8, Active Record, migrations, controllers, Hotwire, Active Job, APIs, security, testing, and performance.
 license: MIT
 metadata:
-  version: 1.2.3
+  version: 1.2.4
   ethos_link.company: Ethos Link
   ethos_link.company_url: https://www.ethos-link.com
   ethos_link.product: Reviato
