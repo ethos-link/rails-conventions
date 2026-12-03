@@ -28,7 +28,12 @@ defaults unless the project documents a different requirement.
   idempotency receipts, leases and persistent policy data. Shared gems must
   require explicit state-store configuration and never silently use Rails.cache
   for authentication proofs or attempt budgets. Rails controller `rate_limit`
-  supports an explicit `store:` argument.
+  supports an explicit `store:` argument. Prove concurrent first increments as
+  well as increments of existing keys. Solid Cache 1.0.10 locks existing rows
+  but does not serialize a missing key's first increment; use ordinary
+  RequestLimit records with unique keys and row locking for unguarded budgets.
+  Expiring lease records should identify each concurrency claim so an old
+  completion cannot release a newer claim.
 - An explicitly configured Solid Cache store is appropriate only where its
   expiration and eviction contract fits the state. Security attempt budgets must
   survive disposable-cache eviction, and database failures must not permit
