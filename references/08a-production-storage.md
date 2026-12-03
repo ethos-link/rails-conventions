@@ -45,11 +45,20 @@ defaults unless the project documents a different requirement.
   security and rate-limit survival after eviction, and idempotency/coordination
   guarantees. Preserve existing jobs and persistent data. Disposable entries need
   no migration; live security state needs an explicit continuity strategy.
-- Keep uploaded objects under the project's private object-storage recovery
-  policy. PostgreSQL backs up attachment metadata, not object contents.
-  Inventory persistent filesystem files and protect required evidence, keys or
-  artifacts independently with encrypted file-only backups. Do not back up
-  disposable browser sessions, temporary caches or shared-cluster dumps again.
+- Schedule expiry cleanup through the existing job adapter when protected state
+  has global eviction disabled. Remove expired request budgets and leases in
+  batches, retain live state and concurrent renewals, and expose failures through
+  the existing job monitor. Prefer native store expiry checks over private
+  serialization APIs. A documented manual command does not replace a schedule.
+- Keep uploaded objects under the project's existing object-storage ownership
+  and recovery policy. PostgreSQL backs up attachment metadata, not object
+  contents. A mounted directory alone does not justify another backup service.
+  Identify the owner of durable local evidence explicitly; do not silently
+  classify it as disposable or move it during a cache change. Do not introduce
+  a generic production Restic fleet for regenerated files or B2 uploads.
+- Local PostgreSQL does not adopt pgBackRest. Autobot development retains its
+  existing Restic primary/queue dumps and persistent-file snapshots. Production
+  pgBackRest ownership does not imply a local cluster backup transition.
 - Use the existing approved shared local PostgreSQL in development and test,
   with project-specific database names. Do not start another server or
   overwrite another application's database to prepare a migration.
