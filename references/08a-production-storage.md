@@ -12,19 +12,34 @@ defaults unless the project documents a different requirement.
   using pgBackRest and its two independent backup repositories. Do not add an
   application-level PostgreSQL dump schedule without a distinct retention or
   recovery requirement. A database on another cluster needs its own backup.
-- Use the shared Valkey cache for disposable, regenerable representations.
-  Namespace keys by application, environment and representation. Use bounded
-  connection pools, short network timeouts, a suitable expiration policy and
-  a tested cold-cache/unavailable-cache path. Check its shared memory and
-  eviction budget before adding a large or expensive workload.
-- Do not assume every Rails cache entry is disposable. Keep authentication
-  proof state, rate-limit counters, request idempotency, billing or measurement
-  delivery markers, provider cooldowns, capacity/coordination state, privacy
-  policy data, and expensive long-lived provider caches on their existing
-  verified store. Review library uses of Rails.cache as well as app code.
-  If these share Rails.cache, retain the PostgreSQL-backed default and use an
-  explicit separate Valkey store only at safe call sites. Do not weaken
-  failure behavior or reset live counters as a side effect of a cache migration.
+- Configure production `Rails.cache` with Rails' native `:redis_cache_store`
+  backed by Valkey. Read connection secrets directly from encrypted Rails
+  credentials, namespace by application and environment, bound connection pools,
+  and use short connect/read/write timeouts. Cache only disposable, regenerable
+  representations. Use native `Rails.cache.fetch` and fragment caching; do not
+  introduce `config.x.disposable_cache`, fallback expressions, storage routers or
+  wrappers. See the [official Rails caching guide](https://guides.rubyonrails.org/caching_with_rails.html).
+- Audit direct and indirect cache callers, including shared gems, controller rate
+  limits and framework integrations, before changing the default. Classify each
+  entry as disposable, security-sensitive, correctness-critical, coordination or
+  persistent domain data. Costly regeneration alone does not make data durable.
+- Give security and correctness state explicit PostgreSQL ownership. Prefer
+  ordinary Active Record models and database constraints for domain records,
+  idempotency receipts, leases and persistent policy data. Shared gems must
+  require explicit state-store configuration and never silently use Rails.cache
+  for authentication proofs or attempt budgets. Rails controller `rate_limit`
+  supports an explicit `store:` argument.
+- An explicitly configured Solid Cache store is appropriate only where its
+  expiration and eviction contract fits the state. Security attempt budgets must
+  survive disposable-cache eviction, and database failures must not permit
+  unlimited attempts. Disable size/age eviction where early loss is unsafe;
+  define retention and cleanup separately. Do not retain Solid Cache as the
+  implicit Rails.cache default or promote a temporary dual-cache setup as the
+  target architecture.
+- Prove cache-miss regeneration, unavailable Valkey behavior, namespace isolation,
+  security and rate-limit survival after eviction, and idempotency/coordination
+  guarantees. Preserve existing jobs and persistent data. Disposable entries need
+  no migration; live security state needs an explicit continuity strategy.
 - Keep uploaded objects under the project's private object-storage recovery
   policy. PostgreSQL backs up attachment metadata, not object contents.
   Inventory persistent filesystem files and protect required evidence, keys or
