@@ -1,0 +1,10 @@
+pre-commit:
+  commands:
+    feature-branch:
+      run: ruby -e 'abort "Use a topic branch" if %w[main master].include?(`git branch --show-current`.strip)'
+    skill:
+      run: ruby scripts/validate_skill.rb
+commit-msg:
+  commands:
+    commitlint:
+      run: commitlint --message {1}
