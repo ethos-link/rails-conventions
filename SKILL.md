@@ -3,7 +3,7 @@ name: rails-conventions
 description: Build, debug, and review Rails applications using version-matched framework APIs and local conventions. Use for Rails 8, Active Record, migrations, controllers, Hotwire, Active Job, APIs, security, testing, and performance.
 license: MIT
 metadata:
-  version: 1.2.5
+  version: 1.2.6
   ethos_link.company: Ethos Link
   ethos_link.company_url: https://www.ethos-link.com
   ethos_link.product: Reviato
@@ -16,7 +16,7 @@ metadata:
 
 - Read the affected entry points, callers, tests, and runtime configuration. Load [STYLE.md](STYLE.md) for application code. Load only relevant references below.
 - Check Ruby, Rails, gem and JavaScript versions, `config.load_defaults`, and the active adapters. Use installed source or matching release docs for API contracts. Use [Rails main guides](https://github.com/rails/rails/tree/main/guides) to audit this skill and track changes.
-- Reuse the existing owner or a native API when its contract fits. Add infrastructure only for a demonstrated gap. Preserve local naming, public contracts, and configured tools.
+- Preserve Rails directory conventions, framework ownership, local naming, public contracts and configured tools. Start with the existing owner’s configuration and native APIs. Before replacing or duplicating it, identify the required behavior it cannot deliver and show evidence. Reconsider optional optimizations that would require extra infrastructure.
 - Run the Rails generator for migrations and the owning installer for generated config, schemas, and binstubs. Edit the output. Report a generator blocker rather than guessing its output.
 - Before adding or extending a system test, apply the [system test admission gate](references/10-testing-strategy.md#system-test-admission-gate). For the final diff, apply the [review gate](references/13-code-quality-gates.md) to changed system tests.
 - Verify the observable change at its real boundary. Re-read the complete task diff, including new files, against its base. Report checks run, gaps, and review findings with reachable paths and consequences.
