@@ -1,18 +1,13 @@
 # Changelog
 
-## Unreleased
+## v1.2.2
 
 ### Changed
 
-- Define shared Rails production defaults (c380d1f)
-
-- Merge pull request #17 from ethos-link/docs/production-storage-defaults
-
-docs(storage): define shared Rails production defaults (66ed2da)
-
-- Establish native disposable cache defaults (#18) (7e02038)
-
-- Require missing-key concurrency verification (#19) (9b845cf)
+- Check whether Rails already handles a request before adding another handler. Verify cache headers on rejected requests as well as successful responses (#22).
+- Define production storage and backup defaults. Keep disposable cache entries separate from authentication state and request budgets (#17, #18).
+- Test concurrent increments on missing keys and schedule cleanup for expired state (#19, #21).
+- Validate the skill and commit messages during contribution checks (#20).
 
 ## v1.2.1
 
